@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belle Food - Delicious food always</title>
+    <link rel="stylesheet" href="config.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-enhancements.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer">
+        <button class="close-menu-btn" onclick="closeMobileMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="mobile-menu-tabs">
+            <button class="mobile-tab-btn active" onclick="switchMobileTab('menu')">MENU</button>
+            <button class="mobile-tab-btn" onclick="switchMobileTab('categories')">CATEGORIES</button>
+        </div>
+
+        <div class="mobile-tab-content active" id="menu-tab">
+            <ul class="mobile-menu-list">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="#about">ABOUT US</a></li>
+                <li><a href="#featured">FEATURED</a></li>
+                <li><a href="menu.html">MENU</a></li>
+            </ul>
+        </div>
+
+        <div class="mobile-tab-content" id="categories-tab">
+            <ul class="mobile-categories-list">
+                <li><a href="#stew">STEW</a></li>
+                <li><a href="#ice-cream">ICE CREAM</a></li>
+                <li><a href="#swallows">SWALLOWS</a></li>
+                <li><a href="#snacks">SNACKS</a></li>
+                <li><a href="#drinks">DRINKS</a></li>
+                <li><a href="#protein">PROTEIN</a></li>
+                <li><a href="#soups">SOUPS</a></li>
+                <li><a href="#tuber">TUBER</a></li>
+                <li><a href="#pasta">PASTA</a></li>
+                <li><a href="#sides">SIDES</a></li>
+                <li><a href="#salad">SALAD</a></li>
+                <li><a href="#grains">GRAINS MENU</a></li>
+            </ul>
+        </div>
+
+        <!-- WhatsApp Button in Menu -->
+        <a href="https://wa.me/2349137421838" class="mobile-whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-badge">1</span>
+        </a>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <div>
+                    <h2 class="logo-title">Belle Food</h2>
+                    <p class="logo-subtitle">Delicious food always<br>24/7 Delivery</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="menu.html">Menu</a></li>
+            </ul>
+            <button class="cart-btn" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="hamburger-menu" onclick="openMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Food is<br><span class="highlight">Ready</span></h1>
+                <p class="hero-description">Delicious Nigerian cuisine served hot & tasty.<br>Experience authentic flavors with every bite.<br>24/7 Delivery Service Available</p>
+                <a href="menu.html" class="cta-button">Get Yours!</a>
+            </div>
+            <div class="hero-image">
+                <div class="main-dish-circle">
+                    <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=500" alt="Jollof Rice with Chicken" class="main-dish">
+                </div>
+                <div class="served-badge">
+                    <p>Served<br><span>Hot &<br>Tasty</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Carousel -->
+    <section class="featured-carousel">
+        <div class="carousel-container">
+            <div class="carousel-slide active">
+                <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=1200" alt="Pounded Yam & Egusi Soup" class="carousel-bg">
+                <div class="carousel-overlay"></div>
+                <div class="carousel-content">
+                    <h2 class="carousel-title">Pounded Yam & Egusi Soup</h2>
+                    <p class="carousel-description">Our various options of swallows like eba, fufu, semo, pounded yam, wheat flow well with our different soup options like efo riro, edikankong, ugwu et</p>
+                    <a href="menu.html" class="carousel-button">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=1200" alt="Jollof Rice & Chicken" class="carousel-bg">
+                <div class="carousel-overlay"></div>
+                <div class="carousel-content">
+                    <h2 class="carousel-title">Jollof Rice & Chicken</h2>
+                    <p class="carousel-description">Experience the authentic taste of Nigerian jollof rice, perfectly seasoned and served with tender grilled chicken. A crowd favorite that never disappoints!</p>
+                    <a href="menu.html" class="carousel-button">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=1200" alt="Fried Rice & Plantain" class="carousel-bg">
+                <div class="carousel-overlay"></div>
+                <div class="carousel-content">
+                    <h2 class="carousel-title">Fried Rice & Plantain</h2>
+                    <p class="carousel-description">Delicious fried rice mixed with fresh vegetables and served with sweet fried plantains. Perfect for lunch or dinner with family and friends.</p>
+                    <a href="menu.html" class="carousel-button">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button class="carousel-prev" onclick="moveSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-next" onclick="moveSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Dots Navigation -->
+            <div class="carousel-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-container">
+            <h2 class="products-title">OUR PRODUCTS</h2>
+            <p class="products-subtitle">Explore our curated selection of popular, unique, and discounted items. Find what suits your style and needs.</p>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <button class="tab-btn active" onclick="switchTab('best-sellers')">BEST SELLERS</button>
+                <button class="tab-btn" onclick="switchTab('featured')">FEATURED PRODUCTS</button>
+                <button class="tab-btn" onclick="switchTab('sale')">SALE PRODUCTS</button>
+            </div>
+
+            <!-- Best Sellers Tab -->
+            <div id="best-sellers" class="tab-content active">
+                <div class="products-grid" id="bestSellersGrid">
+                    <!-- Products will be dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Featured Products Tab -->
+            <div id="featured" class="tab-content">
+                <div class="products-grid" id="featuredGrid">
+                    <!-- Products will be dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Sale Products Tab -->
+            <div id="sale" class="tab-content">
+                <div class="products-grid" id="saleGrid">
+                    <!-- Products will be dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- View All Button -->
+            <div class="view-all-container">
+                <a href="menu.html" class="view-all-btn">View All Products →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Categories Section -->
+    <section class="categories-section">
+        <div class="categories-container">
+            <h2 class="categories-title">Explore Our <span class="highlight">Menu</span></h2>
+            <p class="categories-subtitle">Discover our wide variety of delicious meals and beverages</p>
+
+            <div class="categories-grid">
+                <!-- Category 1: Salad -->
+                <a href="menu.html?category=salad" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Fresh Salads">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-label">
+                        <h3>SALAD</h3>
+                    </div>
+                </a>
+
+                <!-- Category 2: Drinks -->
+                <a href="menu.html?category=drinks" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a?w=600" alt="Refreshing Drinks">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-label">
+                        <h3>DRINKS</h3>
+                    </div>
+                </a>
+
+                <!-- Category 3: Protein -->
+                <a href="menu.html?category=protein" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" alt="Protein Dishes">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-label">
+                        <h3>PROTEIN</h3>
+                    </div>
+                </a>
+
+                <!-- Category 4: Tuber -->
+                <a href="menu.html?category=tuber" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600" alt="Tuber Meals">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-label">
+                        <h3>TUBER</h3>
+                    </div>
+                </a>
+
+                <!-- Category 5: Ice Cream -->
+                <a href="menu.html?category=ice-cream" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Ice Cream">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-label">
+                        <h3>ICE CREAM</h3>
+                    </div>
+                </a>
+
+                <!-- Category 6: More (Optional) -->
+                <a href="menu.html?category=desserts" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600" alt="More Options">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-label">
+                        <h3>DESSERTS</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        <div>
+                            <h2 class="logo-title">Belle Food</h2>
+                            <p class="logo-subtitle">Delicious food always</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">In the new era of technology we look into the future with certainty and pride for our restaurant and commitment to quality.</p>
+                    <div class="footer-social">
+                        <a href="https://twitter.com/bellefood" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="https://facebook.com/bellefood" target="_blank" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/bellefood01" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/2349137421838" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Pages -->
+                <div class="footer-section">
+                    <h3>Pages</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Utility Pages -->
+                <div class="footer-section">
+                    <h3>Utility Pages</h3>
+                    <ul>
+                        <li><a href="#start">Start Here</a></li>
+                        <li><a href="#location">Location</a></li>
+                        <li><a href="#hours">Hours</a></li>
+                        <li><a href="#delivery">Delivery</a></li>
+                    </ul>
+                </div>
+
+                <!-- Instagram Gallery -->
+                <div class="footer-instagram">
+                    <h3>Follow Us On Instagram</h3>
+                    <div class="instagram-grid">
+                        <a href="https://instagram.com/bellefood01" target="_blank" class="instagram-item">
+                            <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=300" alt="Food 1">
+                            <div class="instagram-overlay"><i class="fab fa-instagram"></i></div>
+                        </a>
+                        <a href="https://instagram.com/bellefood01" target="_blank" class="instagram-item">
+                            <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=300" alt="Food 2">
+                            <div class="instagram-overlay"><i class="fab fa-instagram"></i></div>
+                        </a>
+                        <a href="https://instagram.com/bellefood01" target="_blank" class="instagram-item">
+                            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=300" alt="Food 3">
+                            <div class="instagram-overlay"><i class="fab fa-instagram"></i></div>
+                        </a>
+                        <a href="https://instagram.com/bellefood01" target="_blank" class="instagram-item">
+                            <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300" alt="Food 4">
+                            <div class="instagram-overlay"><i class="fab fa-instagram"></i></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>Copyright © 2025 Belle Food. All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <button class="cart-close-btn" onclick="closeCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+        </div>
+
+        <div class="cart-empty" id="cartEmpty">
+            <i class="fas fa-shopping-basket"></i>
+            <p>Your cart is empty</p>
+            <a href="menu.html" class="browse-menu-btn">Browse Menu</a>
+        </div>
+
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">₦0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery:</span>
+                    <span id="cartDelivery">₦500</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="cartTotal">₦0</span>
+                </div>
+            </div>
+            <button class="checkout-btn" onclick="goToCheckout()">
+                <i class="fas fa-check-circle"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/2349137421838?text=Hello%20Belle%20Food!%20I%20want%20to%20place%20an%20order"
+       class="floating-whatsapp"
+       target="_blank"
+       title="Order via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="products-db.js"></script>
+    <script src="mobile-interactions.js"></script>
+    <script>
+        // Homepage products data for cart functionality
+        // Load from localStorage (managed by admin) or use default database
+        let products = [];
+
+        if (localStorage.getItem('belleFood_products')) {
+            products = JSON.parse(localStorage.getItem('belleFood_products'));
+        } else {
+            // Use default database
+            products = typeof PRODUCTS_DB !== 'undefined' ? [...PRODUCTS_DB] : [];
+        }
+
+        // Render products for each tab on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBestSellers();
+            renderFeaturedProducts();
+            renderSaleProducts();
+        });
+
+        // Render Best Sellers
+        function renderBestSellers() {
+            const grid = document.getElementById('bestSellersGrid');
+            const bestSellers = products.filter(p => p.bestSeller && p.inStock).slice(0, 8);
+
+            if (bestSellers.length === 0) {
+                // Fallback: Show first 8 in-stock products
+                const fallbackProducts = products.filter(p => p.inStock).slice(0, 8);
+                grid.innerHTML = renderProductCards(fallbackProducts);
+            } else {
+                grid.innerHTML = renderProductCards(bestSellers);
+            }
+        }
+
+        // Render Featured Products
+        function renderFeaturedProducts() {
+            const grid = document.getElementById('featuredGrid');
+            const featured = products.filter(p => p.featured && p.inStock).slice(0, 8);
+
+            if (featured.length === 0) {
+                grid.innerHTML = '<p class="coming-soon">No featured products available at the moment.</p>';
+            } else {
+                grid.innerHTML = renderProductCards(featured);
+            }
+        }
+
+        // Render Sale Products
+        function renderSaleProducts() {
+            const grid = document.getElementById('saleGrid');
+            const sale = products.filter(p => p.onSale && p.inStock).slice(0, 8);
+
+            if (sale.length === 0) {
+                grid.innerHTML = '<p class="coming-soon">No sale products available at the moment.</p>';
+            } else {
+                grid.innerHTML = renderProductCards(sale);
+            }
+        }
+
+        // Helper function to render product cards
+        function renderProductCards(productList) {
+            return productList.map(product => `
+                <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        ${!product.inStock ? '<span class="stock-badge out">Out of Stock</span>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-category">${capitalize(product.category)}</p>
+                        <p class="product-price">₦${product.price.toLocaleString()}</p>
+                        <button class="add-to-cart-btn"
+                                ${!product.inStock ? 'disabled' : ''}
+                                onclick="addToCart(${product.id})">
+                            ${product.inStock ? 'Add To Cart' : 'Out of Stock'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Utility: Capitalize first letter
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+    </script>
+    <script src="cart.js"></script>
+    <script src="carousel.js"></script>
+</body>
+</html>
