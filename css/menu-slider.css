@@ -1,0 +1,491 @@
+/* ============================================
+   BELLE FOOD - MENU SLIDER COMPONENT
+   Premium Dark Theme with Spicy Red Accents
+   ============================================ */
+
+.menu-slider-section {
+    padding: var(--spacing-xxxl) var(--spacing-xl);
+    background: var(--bg-dark);
+    overflow: hidden;
+}
+
+.menu-slider-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.menu-slider-title {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: var(--fw-bold);
+    color: white;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -1px;
+}
+
+.menu-slider-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text-light);
+    font-weight: var(--fw-medium);
+}
+
+#menuSliderContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    min-height: 400px;
+    font-family: var(--font-body);
+    transition: 0.25s;
+}
+
+.menu-slider-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    overflow: hidden;
+    min-width: 600px;
+    max-width: 1200px;
+    width: calc(100% - 100px);
+    height: 450px;
+}
+
+.menu-slide {
+    position: relative;
+    overflow: hidden;
+    min-width: 60px;
+    margin: 10px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.05, 0.61, 0.41, 0.95);
+    border-radius: 30px;
+    flex-grow: 1;
+    border: 2px solid var(--surface-dark);
+    text-decoration: none;
+    display: block;
+}
+
+.menu-slide:hover:not(.active) {
+    border-color: rgba(220, 38, 38, 0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
+}
+
+.menu-slide:hover:not(.active) .slide-shadow {
+    box-shadow: inset 0 -120px 80px -120px rgba(0, 0, 0, 0.8),
+                inset 0 -120px 60px -100px rgba(220, 38, 38, 0.2);
+}
+
+.menu-slide.active {
+    flex-grow: 10000;
+    transform: scale(1);
+    max-width: 800px;
+    margin: 0px;
+    border-radius: 40px;
+    background-size: cover;
+    border-color: var(--spicy-red);
+    box-shadow: var(--shadow-red-xl), 0 0 40px rgba(220, 38, 38, 0.3);
+}
+
+.menu-slide.active:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow-red-xl), 0 0 50px rgba(220, 38, 38, 0.5);
+}
+
+/* Smooth transition animations */
+.menu-slide.slide-in {
+    animation: slideInGrow 0.6s cubic-bezier(0.05, 0.61, 0.41, 0.95);
+}
+
+.menu-slide.slide-out {
+    animation: slideOutShrink 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+@keyframes slideInGrow {
+    from {
+        opacity: 0.7;
+        filter: brightness(0.8);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+@keyframes slideOutShrink {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.7;
+    }
+}
+
+.menu-slide.active .slide-shadow {
+    box-shadow: inset 0 -150px 150px -120px rgba(0, 0, 0, 0.9),
+                inset 0 -150px 150px -100px rgba(220, 38, 38, 0.3);
+}
+
+.menu-slide:not(.active) .slide-shadow {
+    bottom: -40px;
+    box-shadow: inset 0 -120px 0px -120px black,
+                inset 0 -120px 0px -100px black;
+}
+
+.menu-slide.active .slide-label {
+    bottom: 30px;
+    left: 30px;
+}
+
+.menu-slide:not(.active) .slide-label {
+    bottom: 10px;
+    left: 10px;
+}
+
+.menu-slide.active .slide-info > div {
+    left: 0px;
+    opacity: 1;
+}
+
+.menu-slide:not(.active) .slide-info > div {
+    left: 20px;
+    opacity: 0;
+}
+
+.slide-shadow {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    height: 150px;
+    transition: 0.5s cubic-bezier(0.05, 0.61, 0.41, 0.95);
+}
+
+.slide-label {
+    display: flex;
+    position: absolute;
+    right: 0px;
+    height: 50px;
+    transition: 0.5s cubic-bezier(0.05, 0.61, 0.41, 0.95);
+}
+
+.slide-icon {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    min-width: 50px;
+    max-width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    background-color: white;
+    font-size: 22px;
+    box-shadow: var(--shadow-lg);
+}
+
+.slide-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 15px;
+    color: white;
+    white-space: pre;
+}
+
+.slide-info > div {
+    position: relative;
+    transition: 0.5s cubic-bezier(0.05, 0.61, 0.41, 0.95), opacity 0.5s ease-out;
+}
+
+.slide-main {
+    font-family: var(--font-heading);
+    font-weight: var(--fw-bold);
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.5px;
+}
+
+.slide-sub {
+    transition-delay: 0.1s;
+    font-size: 1rem;
+    color: var(--text-light);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* View Menu Button on Active Slide */
+.slide-view-menu {
+    position: absolute;
+    bottom: 100px;
+    right: 30px;
+    background: linear-gradient(135deg, var(--spicy-red) 0%, var(--spicy-red-dark) 100%);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-red-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    animation: fadeInUp 0.5s ease 0.3s forwards;
+}
+
+.slide-view-menu:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-red-xl);
+}
+
+.slide-view-menu i {
+    transition: transform 0.3s ease;
+}
+
+.slide-view-menu:hover i {
+    transform: translateX(5px);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.inactive-slides {
+    display: none;
+}
+
+/* Tablet and Mobile Responsive Styles */
+@media screen and (max-width: 1024px) {
+    #menuSliderContainer {
+        padding: 20px;
+        min-height: auto;
+        flex-direction: column;
+    }
+
+    .menu-slider-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-width: auto;
+        max-width: none;
+        width: 100%;
+        height: auto;
+        align-items: center;
+    }
+
+    /* Active slide takes full width and proper height */
+    .menu-slide.active {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        height: 320px;
+        margin: 0 0 30px 0;
+        border-radius: 25px;
+        background-size: cover;
+        flex-grow: 0;
+        transform: none;
+    }
+
+    /* Ensure content is in bottom left */
+    .menu-slide.active .slide-label {
+        bottom: 25px;
+        left: 25px;
+        right: auto;
+        height: 50px;
+    }
+
+    .menu-slide.active .slide-info > div {
+        left: 0px;
+        opacity: 1;
+    }
+
+    /* Hide inactive slides from normal flow */
+    .menu-slide:not(.active) {
+        display: none;
+    }
+
+    /* Show inactive slides as circular icons */
+    .inactive-slides {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .inactive-slide {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        overflow: hidden;
+        border: 2px solid var(--surface-dark);
+        text-decoration: none;
+        display: block;
+    }
+
+    .inactive-slide:active {
+        transform: scale(0.95);
+    }
+
+    .inactive-slide:hover {
+        transform: scale(1.15) rotate(5deg);
+        border-color: var(--spicy-red);
+        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+    }
+
+    .inactive-slide::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 50%;
+    }
+
+    .inactive-slide-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        z-index: 1;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+    }
+
+    .inactive-slide:hover .inactive-slide-inner {
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: var(--shadow-lg);
+    }
+
+    /* Mobile touch animation - smooth fade and scale */
+    .menu-slide.active {
+        animation: mobileSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes mobileSlideIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    .slide-view-menu {
+        bottom: 80px;
+        right: 20px;
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile specific adjustments */
+@media screen and (max-width: 768px) {
+    .menu-slider-section {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .menu-slide.active {
+        height: 280px;
+        border-radius: 20px;
+        max-width: 400px;
+    }
+
+    .menu-slide.active .slide-label {
+        bottom: 20px;
+        left: 20px;
+    }
+
+    .slide-icon {
+        min-width: 45px;
+        max-width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .slide-main {
+        font-size: 1.3rem;
+    }
+
+    .slide-sub {
+        font-size: 0.9rem;
+    }
+
+    .inactive-slide {
+        width: 65px;
+        height: 65px;
+    }
+
+    .inactive-slide-inner {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+/* Small mobile adjustments */
+@media screen and (max-width: 480px) {
+    .menu-slide.active {
+        height: 250px;
+        border-radius: 18px;
+    }
+
+    .menu-slide.active .slide-label {
+        bottom: 18px;
+        left: 18px;
+    }
+
+    .slide-icon {
+        min-width: 40px;
+        max-width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .slide-main {
+        font-size: 1.2rem;
+    }
+
+    .slide-sub {
+        font-size: 0.85rem;
+    }
+
+    .inactive-slide {
+        width: 55px;
+        height: 55px;
+    }
+
+    .inactive-slide-inner {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}

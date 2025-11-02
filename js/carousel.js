@@ -78,32 +78,8 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// Touch/Swipe support for mobile
-let touchStartX = 0;
-let touchEndX = 0;
-
-document.addEventListener('touchstart', function(event) {
-    touchStartX = event.changedTouches[0].screenX;
-}, false);
-
-document.addEventListener('touchend', function(event) {
-    touchEndX = event.changedTouches[0].screenX;
-    handleSwipe();
-}, false);
-
-function handleSwipe() {
-    const swipeThreshold = 50;
-
-    if (touchEndX < touchStartX - swipeThreshold) {
-        // Swiped left
-        moveSlide(1);
-    }
-
-    if (touchEndX > touchStartX + swipeThreshold) {
-        // Swiped right
-        moveSlide(-1);
-    }
-}
+// Touch/Swipe support DISABLED - Handled by mobile-interactions.js to avoid conflicts
+// The mobile-interactions.js file handles touch gestures for mobile devices
 
 // Product Tabs Functionality
 function switchTab(tabName) {

@@ -2,13 +2,29 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu - Belle Food Restaurant</title>
-    <link rel="stylesheet" href="config.css">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="menu-styles.css">
-    <link rel="stylesheet" href="mobile-enhancements.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+    <!-- SEO Meta Tags -->
+    <title>Full Menu - Belle Food Restaurant | Nigerian Cuisine</title>
+    <meta name="description" content="Browse our complete menu of authentic Nigerian dishes. Swallows, soups, rice dishes, proteins, snacks, drinks & more. Over 85 delicious items to choose from.">
+    <meta name="keywords" content="Nigerian menu, food menu, jollof rice, egusi, pounded yam, suya, Nigerian dishes">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Full Menu - Belle Food Restaurant">
+    <meta property="og:description" content="Browse our complete menu of 85+ authentic Nigerian dishes. Order online now!">
+    <meta property="og:image" content="https://bellefood.com/assets/menu-og.jpg">
+    <meta property="og:url" content="https://bellefood.com/menu.html">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#FF4B2B">
+
+    <link rel="stylesheet" href="css/config.css?v=6">
+    <link rel="stylesheet" href="css/styles.css?v=6">
+    <link rel="stylesheet" href="css/menu-styles.css?v=6">
+    <link rel="stylesheet" href="css/animations.css?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 </head>
 <body>
     <!-- Mobile Menu Drawer -->
@@ -70,12 +86,12 @@
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="menu.html" class="active">Menu</a></li>
             </ul>
-            <button class="cart-btn" onclick="openCart()">
-                <i class="fas fa-shopping-cart"></i>
-                <span class="cart-count" id="cartCount">0</span>
+            <button class="cart-btn" onclick="openCart()" aria-label="Open shopping cart" aria-expanded="false">
+                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
             </button>
-            <button class="hamburger-menu" onclick="openMobileMenu()">
-                <i class="fas fa-bars"></i>
+            <button class="hamburger-menu" onclick="openMobileMenu()" aria-label="Open mobile menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </nav>
 
@@ -124,11 +140,11 @@
                 <div class="filter-group">
                     <h3 class="filter-title">Price Range</h3>
                     <div class="price-inputs">
-                        <input type="number" id="minPrice" placeholder="Min ₦" class="price-input">
-                        <span class="price-separator">-</span>
-                        <input type="number" id="maxPrice" placeholder="Max ₦" class="price-input">
+                        <input type="number" id="minPrice" placeholder="Min ₦" class="price-input" aria-label="Minimum price" min="0">
+                        <span class="price-separator" aria-hidden="true">-</span>
+                        <input type="number" id="maxPrice" placeholder="Max ₦" class="price-input" aria-label="Maximum price" min="0">
                     </div>
-                    <button class="apply-price-btn" onclick="applyPriceFilter()">Apply</button>
+                    <button class="apply-price-btn" onclick="applyPriceFilter()" aria-label="Apply price filter">Apply</button>
                 </div>
             </aside>
 
@@ -137,12 +153,12 @@
                 <!-- Search and Sort Bar -->
                 <div class="menu-controls">
                     <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="searchInput" placeholder="Search for food..." class="search-input">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="text" id="searchInput" placeholder="Search for food..." class="search-input" aria-label="Search menu items" role="searchbox">
                     </div>
                     <div class="sort-box">
                         <label for="sortSelect">Sort by:</label>
-                        <select id="sortSelect" class="sort-select">
+                        <select id="sortSelect" class="sort-select" aria-label="Sort products by">
                             <option value="default">Default</option>
                             <option value="name-asc">Name (A-Z)</option>
                             <option value="name-desc">Name (Z-A)</option>
@@ -199,20 +215,20 @@
                     <h3>Pages</h3>
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="#about">About</a></li>
+                        <li><a href="about.html">About</a></li>
                         <li><a href="menu.html">Menu</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="https://wa.me/2349137421838?text=Hello%20Belle%20Food!%20I%20want%20to%20place%20an%20order" target="_blank">Contact</a></li>
                     </ul>
                 </div>
 
                 <!-- Utility Pages -->
                 <div class="footer-section">
-                    <h3>Utility Pages</h3>
+                    <h3>Quick Info</h3>
                     <ul>
-                        <li><a href="#start">Start Here</a></li>
-                        <li><a href="#location">Location</a></li>
-                        <li><a href="#hours">Hours</a></li>
-                        <li><a href="#delivery">Delivery</a></li>
+                        <li><a href="https://wa.me/2349137421838" target="_blank">Order Now</a></li>
+                        <li><a href="https://wa.me/2349137421838?text=I%20need%20your%20location" target="_blank">Our Location</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="menu.html">View Menu</a></li>
                     </ul>
                 </div>
 
@@ -295,10 +311,10 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <script src="products-db.js"></script>
-    <script src="cart.js"></script>
-    <script src="carousel.js"></script>
-    <script src="menu.js"></script>
-    <script src="mobile-interactions.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="js/products-db.js?v=9"></script>
+    <script src="js/cart-new.js?v=9"></script>
+    <script src="js/carousel.js?v=9"></script>
+    <script src="js/menu.js?v=9"></script>
 </body>
 </html>

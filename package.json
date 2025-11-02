@@ -1,0 +1,29 @@
+{
+  "name": "belle-food-restaurant",
+  "version": "2.0.0",
+  "description": "Premium Nigerian Restaurant Website - Authentic flavors, modern design",
+  "main": "index.html",
+  "scripts": {
+    "lint": "eslint js/**/*.js",
+    "lint:fix": "eslint js/**/*.js --fix",
+    "format": "prettier --write \"**/*.{js,css,html,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,css,html,json,md}\"",
+    "dev": "npm run lint && npm run format:check"
+  },
+  "keywords": [
+    "restaurant",
+    "nigerian-food",
+    "food-delivery",
+    "e-commerce",
+    "frontend"
+  ],
+  "author": "Belle Food Restaurant",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.4"
+  },
+  "dependencies": {
+    "toastify-js": "^1.12.0"
+  }
+}

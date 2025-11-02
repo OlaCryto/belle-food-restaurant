@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Production
+dist/
+build/
+
+# Minified files
+*.min.js
+
+# Vendor libraries
+js/products-db.js
+
+# Admin page (legacy)
+js/admin.js

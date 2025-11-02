@@ -1,0 +1,44 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "rules": {
+    "indent": ["error", 4],
+    "linebreak-style": ["error", "unix"],
+    "quotes": ["error", "single"],
+    "semi": ["error", "always"],
+    "no-unused-vars": ["warn"],
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "prefer-const": "error",
+    "no-var": "error",
+    "eqeqeq": ["error", "always"],
+    "curly": ["error", "all"],
+    "brace-style": ["error", "1tbs"],
+    "comma-dangle": ["error", "never"],
+    "arrow-spacing": "error",
+    "no-trailing-spaces": "error",
+    "object-curly-spacing": ["error", "always"],
+    "array-bracket-spacing": ["error", "never"],
+    "key-spacing": ["error", { "afterColon": true }],
+    "keyword-spacing": "error"
+  },
+  "globals": {
+    "Toastify": "readonly",
+    "PRODUCTS_DB": "readonly",
+    "products": "writable",
+    "addToCart": "writable",
+    "removeFromCart": "writable",
+    "updateQuantity": "writable",
+    "clearCart": "writable",
+    "openCart": "writable",
+    "closeCart": "writable",
+    "goToCheckout": "writable",
+    "BelleFoodUtils": "readonly"
+  }
+}

@@ -1,0 +1,166 @@
+/* ============================================
+   BELLE FOOD RESTAURANT - CONFIGURATION FILE
+   ============================================
+
+   Change all colors, fonts, and settings here.
+   No need to modify the main styles.css file!
+   ============================================ */
+
+:root {
+    /* ===== PREMIUM DARK THEME - Spicy Red Luxury ===== */
+    --spicy-red: #DC2626;            /* Bold spicy red - main brand */
+    --spicy-red-dark: #B91C1C;       /* Deeper red for hover states */
+    --spicy-red-light: #EF4444;      /* Lighter red for accents */
+    --gold-accent: #D4AF37;          /* Luxurious gold - premium feel */
+    --gold-light: #F4D03F;           /* Light gold highlights */
+
+    /* Dark Backgrounds - Premium Aesthetic */
+    --bg-dark: #0A0908;              /* Almost black - main background */
+    --bg-dark-lighter: #1A1918;      /* Slightly lighter dark */
+    --bg-dark-card: #252321;         /* Card backgrounds */
+    --bg-overlay: rgba(10, 9, 8, 0.85); /* Dark overlay for images */
+
+    /* Surface Colors */
+    --surface-dark: #2D2A27;         /* Elevated surfaces */
+    --surface-darker: #1F1D1B;       /* Sunken surfaces */
+    --surface-red: rgba(220, 38, 38, 0.1); /* Red tinted surfaces */
+
+    /* Text Colors - High Contrast */
+    --text-white: #FFFFFF;           /* Pure white headings */
+    --text-light: #E5E5E5;           /* Light gray body text */
+    --text-gray: #A8A8A8;            /* Muted text */
+    --text-gray-dark: #6B6B6B;       /* Very muted text */
+    --text-red: #DC2626;             /* Red text accents */
+    --text-gold: #D4AF37;            /* Gold text accents */
+
+    /* ===== LEGACY SUPPORT (mapped to new premium colors) ===== */
+    --primary-terra: #DC2626;
+    --primary-red: #DC2626;
+    --primary-gold: #D4AF37;
+    --primary-orange: #F4D03F;
+    --dark-brown: #0A0908;
+    --darker-brown: #1A1918;
+    --dark-bg: #0A0908;
+    --dark-charcoal: #252321;
+    --menu-bg: #1A1918;
+    --light-cream: #2D2A27;
+    --light-orange: #D4AF37;
+    --accent-green: #10B981;
+    --accent-cream: #2D2A27;
+    --text-warm-gray: #A8A8A8;
+    --surface-light: #252321;
+    --success-green: #10B981;
+    --error-red: #DC2626;
+    --warning-orange: #F59E0B;
+
+    /* Text Color Aliases */
+    --text-dark: #FFFFFF;
+    --text-light: #E5E5E5;
+    --text-white-transparent: rgba(255, 255, 255, 0.95);
+    --text-white-light: rgba(255, 255, 255, 0.85);
+    --text-white-lighter: rgba(255, 255, 255, 0.6);
+
+    /* ===== TYPOGRAPHY - Premium Bold Hierarchy ===== */
+    /* Font Families */
+    --font-heading: 'Playfair Display', serif;    /* Luxury, elegant */
+    --font-body: 'Inter', sans-serif;             /* Modern, readable */
+    --font-accent: 'Bebas Neue', cursive;         /* Bold, impactful */
+
+    /* Responsive Font Sizes - Larger, Bolder */
+    --fs-hero: clamp(56px, 10vw, 96px);     /* Extra large hero */
+    --fs-h1: clamp(42px, 6vw, 64px);        /* Large page titles */
+    --fs-h2: clamp(32px, 5vw, 48px);        /* Section headings */
+    --fs-h3: clamp(24px, 3.5vw, 36px);      /* Sub-headings */
+    --fs-h4: clamp(20px, 2.5vw, 28px);      /* Small headings */
+    --fs-body: clamp(16px, 1.8vw, 19px);    /* Body text */
+    --fs-body-large: clamp(18px, 2vw, 22px); /* Large body */
+    --fs-nav: 16px;                          /* Navigation links */
+    --fs-button: 18px;                       /* Buttons */
+    --fs-small: 14px;                        /* Small text */
+    --fs-tiny: 12px;                         /* Tiny labels */
+
+    /* Font Weights - Bolder for Impact */
+    --fw-light: 300;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --fw-extrabold: 800;
+    --fw-black: 900;
+
+    /* ===== SPACING - T-Shirt Sizing System ===== */
+    --space-3xs: 0.25rem;   /* 4px */
+    --space-2xs: 0.5rem;    /* 8px */
+    --space-xs: 0.75rem;    /* 12px */
+    --space-sm: 1rem;       /* 16px */
+    --space-md: 1.5rem;     /* 24px */
+    --space-lg: 2rem;       /* 32px */
+    --space-xl: 3rem;       /* 48px */
+    --space-2xl: 4rem;      /* 64px */
+    --space-3xl: 6rem;      /* 96px */
+    --space-4xl: 8rem;      /* 128px */
+
+    /* Legacy support */
+    --spacing-xs: 12px;
+    --spacing-sm: 20px;
+    --spacing-md: 30px;
+    --spacing-lg: 40px;
+    --spacing-xl: 60px;
+    --spacing-xxl: 80px;
+    --spacing-xxxl: 100px;
+
+    /* ===== BORDER RADIUS ===== */
+    --radius-sm: 10px;
+    --radius-md: 15px;
+    --radius-lg: 25px;
+    --radius-xl: 30px;
+    --radius-round: 50%;
+
+    /* ===== SHADOWS - Deep, Dramatic Depth ===== */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-2xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+    --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+
+    /* Colored shadows for Premium CTAs */
+    --shadow-red: 0 8px 24px rgba(220, 38, 38, 0.4);
+    --shadow-red-lg: 0 12px 32px rgba(220, 38, 38, 0.5);
+    --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.3);
+    --shadow-gold-lg: 0 12px 32px rgba(212, 175, 55, 0.4);
+
+    /* Glow Effects */
+    --glow-red: 0 0 20px rgba(220, 38, 38, 0.3);
+    --glow-gold: 0 0 20px rgba(212, 175, 55, 0.3);
+
+    /* ===== TRANSITIONS ===== */
+    --transition: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    --transition-fast: 0.2s ease;
+}
+
+/* ===== GOOGLE FONTS IMPORT - Premium Typography ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
+
+/* ============================================
+   QUICK CHANGE GUIDE:
+   ============================================
+
+   1. TO CHANGE BRAND COLORS:
+      - Edit --primary-red, --primary-orange, --dark-brown
+
+   2. TO CHANGE FONTS:
+      - Edit --font-heading and --font-body
+      - Don't forget to update the @import URL above
+
+   3. TO CHANGE TEXT SIZES:
+      - Edit --fs-hero, --fs-h2, --fs-body, etc.
+
+   4. TO CHANGE SPACING:
+      - Edit --spacing-xs through --spacing-xxxl
+
+   5. TO CHANGE BUTTON STYLES:
+      - Edit --radius-xl, --shadow-lg, --dark-brown
+
+   ============================================ */

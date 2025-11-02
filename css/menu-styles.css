@@ -11,17 +11,11 @@
     background-attachment: fixed;
     padding: var(--spacing-sm) var(--spacing-xl);
     position: relative;
+    background-color: #000000;
 }
 
 .menu-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.2);
-    z-index: 0;
+    display: none;
 }
 
 .menu-header > * {
@@ -63,16 +57,7 @@
     animation: fadeInUp 0.8s ease;
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+/* fadeInUp animation moved to animations.css to avoid duplication */
 
 .menu-hero-title .highlight {
     color: var(--text-white);
@@ -90,7 +75,7 @@
 
 /* Menu Section */
 .menu-section {
-    background: #F8F8F8;
+    background: var(--bg-dark);
     padding: var(--spacing-xxxl) var(--spacing-xl);
     min-height: 100vh;
 }
@@ -105,19 +90,20 @@
 
 /* Sidebar Filters */
 .menu-sidebar {
-    background: white;
-    border-radius: var(--radius-sm);
+    background: var(--bg-dark-card);
+    border-radius: var(--radius-md);
     padding: var(--spacing-lg);
     height: fit-content;
     position: sticky;
     top: 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--surface-dark);
 }
 
 .filter-group {
     margin-bottom: var(--spacing-xl);
     padding-bottom: var(--spacing-lg);
-    border-bottom: 1px solid #F0F0F0;
+    border-bottom: 1px solid var(--surface-dark);
 }
 
 .filter-group:last-child {
@@ -129,7 +115,7 @@
     font-family: var(--font-heading);
     font-size: 18px;
     font-weight: var(--fw-bold);
-    color: var(--text-dark);
+    color: white;
     margin-bottom: var(--spacing-md);
     letter-spacing: 0.5px;
 }
@@ -161,15 +147,16 @@
 }
 
 .filter-btn:hover {
-    background: rgba(255, 75, 43, 0.05);
-    color: var(--primary-red);
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--spicy-red);
     padding-left: 20px;
 }
 
 .filter-btn.active {
-    background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-orange) 100%);
+    background: linear-gradient(135deg, var(--spicy-red) 0%, var(--spicy-red-dark) 100%);
     color: white;
     font-weight: var(--fw-bold);
+    box-shadow: var(--shadow-red);
 }
 
 .filter-checkbox {
@@ -178,7 +165,7 @@
     gap: var(--spacing-xs);
     cursor: pointer;
     font-size: 15px;
-    color: var(--text-dark);
+    color: white;
     padding: 8px 0;
 }
 
@@ -186,43 +173,44 @@
     width: 18px;
     height: 18px;
     cursor: pointer;
-    accent-color: var(--primary-red);
+    accent-color: var(--spicy-red);
 }
 
 /* Price Filter */
 .price-inputs {
     display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
+    flex-direction: column;
+    gap: 10px;
     margin-bottom: var(--spacing-sm);
 }
 
 .price-input {
-    flex: 1;
-    padding: 10px 12px;
-    border: 1px solid #E0E0E0;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--surface-dark);
     border-radius: 6px;
     font-family: var(--font-body);
     font-size: 14px;
-    color: var(--text-dark);
+    color: white;
+    background: var(--bg-dark);
     transition: all var(--transition);
+    box-sizing: border-box;
 }
 
 .price-input:focus {
     outline: none;
-    border-color: var(--primary-red);
-    box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.1);
+    border-color: var(--spicy-red);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
 .price-separator {
-    color: var(--text-light);
-    font-weight: var(--fw-bold);
+    display: none;
 }
 
 .apply-price-btn {
     width: 100%;
     padding: 12px;
-    background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-orange) 100%);
+    background: linear-gradient(135deg, var(--spicy-red) 0%, var(--spicy-red-dark) 100%);
     color: white;
     border: none;
     border-radius: 8px;
@@ -230,13 +218,14 @@
     font-size: 15px;
     font-weight: var(--fw-bold);
     cursor: pointer;
-    transition: all var(--transition);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     letter-spacing: 0.5px;
+    box-shadow: var(--shadow-red);
 }
 
 .apply-price-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 75, 43, 0.3);
+    box-shadow: var(--shadow-red-lg);
 }
 
 /* Menu Main Content */
@@ -246,13 +235,14 @@
 
 /* Menu Controls */
 .menu-controls {
-    background: white;
+    background: var(--bg-dark-card);
     padding: var(--spacing-lg);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     display: flex;
     gap: var(--spacing-md);
     margin-bottom: var(--spacing-lg);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--surface-dark);
     flex-wrap: wrap;
 }
 
@@ -274,18 +264,23 @@
 .search-input {
     width: 100%;
     padding: 14px 16px 14px 45px;
-    border: 1px solid #E0E0E0;
+    border: 1px solid var(--surface-dark);
     border-radius: 8px;
     font-family: var(--font-body);
     font-size: 15px;
-    color: var(--text-dark);
+    color: white;
+    background: var(--bg-dark);
     transition: all var(--transition);
+}
+
+.search-input::placeholder {
+    color: var(--text-light);
 }
 
 .search-input:focus {
     outline: none;
-    border-color: var(--primary-red);
-    box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.1);
+    border-color: var(--spicy-red);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
 .sort-box {
@@ -298,27 +293,32 @@
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: var(--fw-medium);
-    color: var(--text-dark);
+    color: white;
     white-space: nowrap;
 }
 
 .sort-select {
     padding: 12px 16px;
-    border: 1px solid #E0E0E0;
+    border: 1px solid var(--surface-dark);
     border-radius: 8px;
     font-family: var(--font-body);
     font-size: 15px;
-    color: var(--text-dark);
-    background: white;
+    color: white;
+    background: var(--bg-dark);
     cursor: pointer;
     transition: all var(--transition);
     min-width: 180px;
 }
 
+.sort-select option {
+    background: var(--bg-dark);
+    color: white;
+}
+
 .sort-select:focus {
     outline: none;
-    border-color: var(--primary-red);
-    box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.1);
+    border-color: var(--spicy-red);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
 /* Results Info */
@@ -334,7 +334,7 @@
 }
 
 .results-info span {
-    color: var(--primary-red);
+    color: var(--spicy-red);
     font-weight: var(--fw-bold);
 }
 
@@ -346,18 +346,20 @@
 }
 
 .menu-product-card {
-    background: white;
-    border-radius: var(--radius-sm);
+    background: var(--bg-dark-card);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    transition: all var(--transition);
-    box-shadow: var(--shadow-sm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-lg);
     cursor: pointer;
     position: relative;
+    border: 1px solid var(--surface-dark);
 }
 
 .menu-product-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-2xl);
+    border-color: var(--spicy-red);
 }
 
 .menu-product-image {
@@ -392,12 +394,12 @@
 }
 
 .menu-stock-badge.in-stock {
-    background: #4CAF50;
+    background: var(--success-green);
     color: white;
 }
 
 .menu-stock-badge.out-of-stock {
-    background: #F44336;
+    background: var(--error-red);
     color: white;
 }
 
@@ -408,7 +410,7 @@
 .menu-product-category {
     font-size: 12px;
     font-weight: var(--fw-bold);
-    color: var(--primary-red);
+    color: var(--spicy-red);
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 8px;
@@ -418,7 +420,7 @@
     font-family: var(--font-heading);
     font-size: 20px;
     font-weight: var(--fw-bold);
-    color: var(--text-dark);
+    color: white;
     margin-bottom: var(--spacing-sm);
     letter-spacing: 0.3px;
 }
@@ -426,28 +428,50 @@
 .menu-product-price {
     font-size: 22px;
     font-weight: var(--fw-bold);
-    color: var(--primary-red);
+    color: var(--gold-accent);
     margin-bottom: var(--spacing-md);
 }
 
 .menu-add-to-cart-btn {
     width: 100%;
-    padding: 12px 20px;
-    background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-orange) 100%);
+    padding: 13px 20px;
+    background: linear-gradient(135deg, var(--spicy-red) 0%, var(--spicy-red-dark) 100%);
     color: white;
     border: none;
     border-radius: 8px;
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: var(--fw-bold);
     cursor: pointer;
-    transition: all var(--transition);
-    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-red);
+}
+
+.menu-add-to-cart-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.menu-add-to-cart-btn:hover::before {
+    width: 300px;
+    height: 300px;
 }
 
 .menu-add-to-cart-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 75, 43, 0.3);
+    box-shadow: var(--shadow-red-lg);
 }
 
 .menu-add-to-cart-btn:disabled {
@@ -464,20 +488,21 @@
 .no-results {
     text-align: center;
     padding: var(--spacing-xxxl) var(--spacing-xl);
-    background: white;
-    border-radius: var(--radius-sm);
+    background: var(--bg-dark-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--surface-dark);
 }
 
 .no-results i {
     font-size: 64px;
-    color: var(--text-light);
+    color: var(--surface-dark);
     margin-bottom: var(--spacing-md);
 }
 
 .no-results h3 {
     font-family: var(--font-heading);
     font-size: 28px;
-    color: var(--text-dark);
+    color: white;
     margin-bottom: var(--spacing-sm);
 }
 

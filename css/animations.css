@@ -1,0 +1,587 @@
+/* ============================================
+   BELLE FOOD - ELITE ANIMATIONS
+   Bringing the website to life with smooth,
+   modern animations (2025 standards)
+   ============================================ */
+
+/* ============================================
+   1. KEYFRAME ANIMATIONS
+   ============================================ */
+
+/* Fade In Up - For hero elements */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In Down - For navbar */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scale In - For images */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Slide In From Left */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide In From Right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Float Animation - For badges */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Pulse - For CTA buttons */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 16px rgba(255, 75, 43, 0.3);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 6px 24px rgba(255, 75, 43, 0.5);
+    }
+}
+
+/* Shimmer - For loading states */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Bounce In - For product cards */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Rotate In - For icons */
+@keyframes rotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-200deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0);
+    }
+}
+
+/* Glow Pulse - For featured items */
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 75, 43, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 75, 43, 0.6);
+    }
+}
+
+/* ============================================
+   2. HERO SECTION ANIMATIONS
+   ============================================ */
+
+/* Navbar - Fade in from top */
+.navbar {
+    animation: fadeInDown 0.8s ease-out;
+}
+
+/* Hero Title - Fade in up with delay */
+.hero-text h1 {
+    animation: fadeInUp 1s ease-out 0.2s backwards;
+}
+
+/* Hero Description - Fade in up with more delay */
+.hero-description {
+    animation: fadeInUp 1s ease-out 0.4s backwards;
+}
+
+/* CTA Button - Fade in up + pulse */
+.cta-button {
+    animation: fadeInUp 1s ease-out 0.6s backwards;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-button:hover {
+    animation: pulse 2s ease-in-out infinite;
+    transform: translateY(-3px);
+}
+
+/* Hero Image - Scale in */
+.main-dish-circle {
+    animation: scaleIn 1.2s ease-out 0.4s backwards;
+}
+
+/* Served Badge - Float animation */
+.served-badge {
+    animation: fadeInUp 1s ease-out 0.8s backwards, float 3s ease-in-out 2s infinite;
+}
+
+/* ============================================
+   3. SCROLL-TRIGGERED ANIMATIONS
+   (Using Intersection Observer via JS)
+   ============================================ */
+
+/* Elements that fade in on scroll */
+.fade-in-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Slide in from left on scroll */
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.slide-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Slide in from right on scroll */
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Scale in on scroll */
+.scale-in {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ============================================
+   4. PRODUCT CARD ANIMATIONS
+   ============================================ */
+
+/* Product cards - Stagger animation */
+.product-card,
+.menu-product-card,
+.category-card {
+    animation: fadeInUp 0.6s ease-out backwards;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stagger delays for grid items */
+.product-card:nth-child(1),
+.menu-product-card:nth-child(1),
+.category-card:nth-child(1) { animation-delay: 0.1s; }
+
+.product-card:nth-child(2),
+.menu-product-card:nth-child(2),
+.category-card:nth-child(2) { animation-delay: 0.2s; }
+
+.product-card:nth-child(3),
+.menu-product-card:nth-child(3),
+.category-card:nth-child(3) { animation-delay: 0.3s; }
+
+.product-card:nth-child(4),
+.menu-product-card:nth-child(4),
+.category-card:nth-child(4) { animation-delay: 0.4s; }
+
+.product-card:nth-child(5),
+.menu-product-card:nth-child(5),
+.category-card:nth-child(5) { animation-delay: 0.5s; }
+
+.product-card:nth-child(6),
+.menu-product-card:nth-child(6),
+.category-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Hover effect - Lift up */
+.product-card:hover,
+.menu-product-card:hover,
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Image zoom on hover */
+.product-card:hover .product-image img,
+.menu-product-card:hover .menu-product-image img,
+.category-card:hover .category-image img {
+    transform: scale(1.1);
+}
+
+/* Add to Cart button pulse on hover */
+.add-to-cart-btn:hover,
+.menu-add-to-cart-btn:hover {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ============================================
+   5. CAROUSEL ANIMATIONS
+   ============================================ */
+
+/* Carousel slides - Fade transition */
+.carousel-slide {
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Carousel content - Slide up */
+.carousel-title {
+    animation: fadeInUp 0.8s ease-out 0.3s backwards;
+}
+
+.carousel-description {
+    animation: fadeInUp 0.8s ease-out 0.5s backwards;
+}
+
+.carousel-button {
+    animation: fadeInUp 0.8s ease-out 0.7s backwards;
+    transition: all 0.3s ease;
+}
+
+.carousel-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Carousel arrows - Bounce on hover */
+.carousel-prev:hover,
+.carousel-next:hover {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* Carousel dots - Scale animation */
+.carousel-dots .dot {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-dots .dot.active {
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* ============================================
+   6. TAB ANIMATIONS
+   ============================================ */
+
+/* Product tabs - Slide in */
+.product-tabs {
+    animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+.tab-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:hover {
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* Tab content - Fade in */
+.tab-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.tab-content.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   7. FOOTER ANIMATIONS
+   ============================================ */
+
+/* Footer sections - Fade in on scroll */
+.footer-brand,
+.footer-section,
+.footer-instagram {
+    animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.footer-brand { animation-delay: 0.1s; }
+.footer-section:nth-of-type(2) { animation-delay: 0.2s; }
+.footer-section:nth-of-type(3) { animation-delay: 0.3s; }
+.footer-instagram { animation-delay: 0.4s; }
+
+/* Social icons - Rotate in */
+.social-icon {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon:hover {
+    transform: translateY(-5px) rotate(10deg);
+    box-shadow: 0 6px 20px rgba(255, 75, 43, 0.3);
+}
+
+/* Instagram items - Zoom on hover */
+.instagram-item {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.instagram-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.instagram-item:hover .instagram-overlay {
+    opacity: 1;
+}
+
+.instagram-overlay {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* ============================================
+   8. FLOATING ELEMENTS
+   ============================================ */
+
+/* WhatsApp button - Float + pulse */
+.floating-whatsapp {
+    animation: float 3s ease-in-out infinite;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-whatsapp:hover {
+    animation: pulse 1s ease-in-out infinite;
+    transform: scale(1.1);
+}
+
+/* Cart button - Bounce when item added */
+.cart-btn.bounce {
+    animation: bounceIn 0.6s ease-out;
+}
+
+/* ============================================
+   9. LOADING STATES
+   ============================================ */
+
+/* Skeleton loader */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        #f0f0f0 25%,
+        #e0e0e0 50%,
+        #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Spinner */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   10. MICRO-INTERACTIONS
+   ============================================ */
+
+/* Button press effect */
+button:active,
+.cta-button:active,
+.add-to-cart-btn:active {
+    transform: scale(0.95);
+}
+
+/* Input focus animation */
+input:focus,
+textarea:focus,
+select:focus {
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* Badge pulse */
+.cart-count,
+.whatsapp-badge {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Stock badge - Glow for in-stock */
+.stock-badge.in-stock {
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   11. PAGE TRANSITIONS
+   ============================================ */
+
+/* Page load animation */
+body {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Sections fade in on load */
+.hero,
+.featured-carousel,
+.products-section,
+.categories-section {
+    animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.hero { animation-delay: 0s; }
+.featured-carousel { animation-delay: 0.2s; }
+.products-section { animation-delay: 0.4s; }
+.categories-section { animation-delay: 0.6s; }
+
+/* ============================================
+   12. MOBILE OPTIMIZATIONS
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Reduce animation complexity on mobile */
+    * {
+        animation-duration: 0.4s !important;
+    }
+
+    /* Disable float animations on mobile (battery saving) */
+    .served-badge,
+    .floating-whatsapp {
+        animation: fadeInUp 0.6s ease-out backwards !important;
+    }
+
+    /* Simpler hover states on mobile (use :active) */
+    .product-card:active,
+    .category-card:active {
+        transform: scale(0.98);
+    }
+}
+
+/* ============================================
+   13. ACCESSIBILITY - RESPECT MOTION PREFERENCES
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* Keep essential transitions */
+    button,
+    a {
+        transition: opacity 0.2s ease !important;
+    }
+}
+
+/* ============================================
+   14. PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+/* Use GPU acceleration for animations */
+@keyframes gpu-accelerate {
+    from {
+        transform: translateZ(0);
+    }
+    to {
+        transform: translateZ(0);
+    }
+}
+
+.product-card,
+.category-card,
+.carousel-slide,
+.cta-button {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
